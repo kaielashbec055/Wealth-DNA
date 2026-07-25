@@ -1,4 +1,4 @@
-# Wealth DNA - Financial Life Blueprint 🧬💰
+# Wealth DNA - Financial Life Blueprint 
 
 ![Wealth DNA Banner](https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80)
 
@@ -6,11 +6,10 @@
 
 It visualizes a user's complete financial ecosystem through interactive **React Flow** node graphs, milestone timelines, sequential goal dependency trees, real-time **Recharts** visual analytics, and an intelligent life blueprint engine.
 
----
 
-## 🌟 Key Features & Highlights
+Key Features & Highlights
 
-### 1. 🌌 Interactive Financial Node Graph (Center "YOU")
+1. Interactive Financial Node Graph (Center "YOU")
 - **Node Graph Engine**: Powered by **React Flow** with custom glassmorphic dark theme nodes.
 - **Center Focus**: Features **YOU** at the center, radially connected with animated glowing edges to 10 financial milestone nodes:
   - Buy Dream House* (₹50,00,000)
@@ -122,37 +121,37 @@ Project Structure
 Wealth-DNA/
 ├── src/
 │   ├── components/
-│   │   ├── Sidebar.tsx             # Sticky navigation sidebar
-│   │   ├── Navbar.tsx              # Top bar with net worth & search
-│   │   ├── LandingHero.tsx         # Hero section
-│   │   ├── OverviewCards.tsx       # KPI cards with SVG sparklines
-│   │   ├── FinancialNodeGraph.tsx  # React Flow node canvas
-│   │   ├── CustomNode.tsx          # Custom node component
-│   │   ├── AnimatedSidePanel.tsx   # Slide-over detail panel
-│   │   ├── MilestoneTimeline.tsx   # Horizontal timeline
-│   │   ├── DependencyGraph.tsx     # Prerequisite chain
-│   │   ├── AnalyticsDashboard.tsx  # Recharts visualizations
-│   │   └── Footer.tsx              # Dark mode footer
+│   │   ├── Sidebar.tsx             
+│   │   ├── Navbar.tsx             
+│   │   ├── LandingHero.tsx         
+│   │   ├── OverviewCards.tsx      
+│   │   ├── FinancialNodeGraph.tsx 
+│   │   ├── CustomNode.tsx         
+│   │   ├── AnimatedSidePanel.tsx   
+│   │   ├── MilestoneTimeline.tsx   
+│   │   ├── DependencyGraph.tsx    
+│   │   ├── AnalyticsDashboard.tsx 
+│   │   └── Footer.tsx             
 │   ├── pages/
-│   │   ├── GoalsPage.tsx           # Category-filtered goals
-│   │   ├── InvestmentsPage.tsx     # Portfolio breakdown
-│   │   ├── LoansPage.tsx           # Debt & EMI tracking
-│   │   ├── InsurancePage.tsx       # Health & life coverages
-│   │   ├── ReportsPage.tsx         # Printable audit report
-│   │   └── ProfilePage.tsx         # User profile & settings
+│   │   ├── GoalsPage.tsx          
+│   │   ├── InvestmentsPage.tsx    
+│   │   ├── LoansPage.tsx          
+│   │   ├── InsurancePage.tsx      
+│   │   ├── ReportsPage.tsx      
+│   │   └── ProfilePage.tsx      
 │   ├── data/
-│   │   └── mockData.ts             # Realistic Indian financial dataset
+│   │   └── mockData.ts          
 │   ├── types/
-│   │   └── index.ts                # TypeScript interface definitions
+│   │   └── index.ts              
 │   ├── utils/
-│   │   └── formatters.ts           # INR currency formatters
-│   ├── App.tsx                     # Main layout & router orchestration
-│   ├── index.css                   # Glassmorphism & dark theme tokens
-│   └── main.tsx                    # Application entry point
-├── index.html                      # HTML root & SEO tags
-├── package.json                    # Project dependencies
-├── vite.config.ts                  # Vite configuration
-└── README.md                       # Project documentation
+│   │   └── formatters.ts      
+│   ├── App.tsx                  
+│   ├── index.css               
+│   └── main.tsx                
+├── index.html                
+├── package.json                
+├── vite.config.ts              
+└── README.md                
 ```
 
 ---
