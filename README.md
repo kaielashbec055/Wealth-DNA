@@ -13,31 +13,31 @@ It visualizes a user's complete financial ecosystem through interactive **React 
 ### 1. 🌌 Interactive Financial Node Graph (Center "YOU")
 - **Node Graph Engine**: Powered by **React Flow** with custom glassmorphic dark theme nodes.
 - **Center Focus**: Features **YOU** at the center, radially connected with animated glowing edges to 10 financial milestone nodes:
-  - 🏠 *Buy Dream House* (₹50,00,000)
-  - 🚗 *Buy EV SUV* (₹12,00,000)
-  - 🎓 *Higher Studies / Masters* (₹15,00,000)
-  - 🌴 *FIRE Retirement Corpus* (₹2,00,00,000)
-  - 🛡️ *Emergency Fund* (₹3,00,000)
-  - 🏥 *Family Protection Cover* (₹1.25 Cr)
-  - 📈 *Wealth Creator Portfolio* (₹8,50,000)
-  - 💳 *Debt Freedom / Prepayment* (₹7,10,000)
-  - ✈️ *Europe Tour 2027* (₹2,50,000)
-  - 🚀 *SaaS Micro-Venture Launch* (₹20,00,000)
+  - Buy Dream House* (₹50,00,000)
+  - Buy EV SUV* (₹12,00,000)
+  - Higher Studies / Masters* (₹15,00,000)
+  - FIRE Retirement Corpus* (₹2,00,00,000)
+  - Emergency Fund* (₹3,00,000)
+  - Family Protection Cover* (₹1.25 Cr)
+  - Wealth Creator Portfolio* (₹8,50,000)
+  - Debt Freedom / Prepayment* (₹7,10,000)
+  - Europe Tour 2027* (₹2,50,000)
+  - SaaS Micro-Venture Launch* (₹20,00,000)
 
-### 2. ⚡ Animated Slide-Over Side Panel
+2. Animated Slide-Over Side Panel
 - Slide-in glassmorphic drawer powered by **Framer Motion** triggered when any node is clicked.
 - Displays target vs saved progress, remaining balance, estimated completion date, monthly contribution, risk level, and AI recommendations.
 - **Interactive Contribution Simulator**: Allows real-time simulated contributions directly updating progress metrics.
 
-### 3. 🎯 Chronological Milestone Timeline
+3.Chronological Milestone Timeline
 - Step-by-step horizontal timeline tracking milestones from Emergency Safety Buffers to FIRE Retirement.
 - Status indicators: `Completed`, `Current Focus`, and `Future Horizon`.
 
-### 4. 🔗 Goal Dependency Visualization
+4. Goal Dependency Visualization
 - Sequential prerequisite tree explaining the financial unlocking mechanism:
   $$\text{Emergency Fund} \longrightarrow \text{Investments} \longrightarrow \text{House} \longrightarrow \text{Business} \longrightarrow \text{Retirement}$$
 
-### 5. 📊 Premium Recharts Analytics Dashboard
+5. Premium Recharts Analytics Dashboard
 - High-fidelity visual charts with glassmorphic tooltips:
   - **Net Worth Trajectory** (Area chart with purple-to-indigo gradient)
   - **Monthly Cash Flow** (Income vs Expense grouped bar chart)
@@ -45,14 +45,14 @@ It visualizes a user's complete financial ecosystem through interactive **React 
   - **Expense Categories** (Donut breakdown)
   - **Goal Target Comparisons** (Horizontal bar graph)
 
-### 6. 📄 Printable Financial Audit Reports
+6.Printable Financial Audit Reports
 - Executive dashboard with financial scores:
   - **Overall Score**: 84/100 (Grade A)
   - **Savings Efficiency**: 92/100 (Top 5% Discipline)
   - **Investment Health**: 78/100
 - Includes print-ready layout (`window.print()`) and actionable recommendations.
 
-### 7. 💼 Dedicated Financial Modules
+7.Dedicated Financial Modules
 - **Investments Tracker**: Mutual Funds, Stocks, Sovereign Gold Bonds, FDs, Crypto.
 - **Loans & EMIs**: Home loan & car loan amortization trackers.
 - **Insurance Shield**: Life, health, and vehicle policies with renewal alerts.
@@ -60,7 +60,7 @@ It visualizes a user's complete financial ecosystem through interactive **React 
 
 ---
 
-## 🎨 Design System & Aesthetics
+Design System & Aesthetics
 
 - **Dark Mode Theme**: Deep obsidian background (`#09090B`).
 - **Color Palette**: Purple Accent (`#7C3AED`), Indigo Accent (`#4F46E5`), Blue Highlights (`#3B82F6`), Emerald (`#10B981`), Amber (`#F59E0B`).
@@ -70,7 +70,7 @@ It visualizes a user's complete financial ecosystem through interactive **React 
 
 ---
 
-## 🛠️ Technology Stack
+Technology Stack
 
 | Technology | Purpose |
 | :--- | :--- |
@@ -85,7 +85,7 @@ It visualizes a user's complete financial ecosystem through interactive **React 
 
 ---
 
-## 🚀 Quick Start Guide
+Quick Start Guide
 
 ### Prerequisites
 Make sure you have **Node.js** (v18 or higher) installed on your machine.
@@ -116,7 +116,7 @@ npm run build
 
 ---
 
-## 📂 Project Structure
+Project Structure
 
 ```
 Wealth-DNA/
@@ -157,6 +157,6 @@ Wealth-DNA/
 
 ---
 
-## 📜 License & Originality
+License & Originality
 
 This project is custom-developed under the **MIT License**. All components, node graph mechanics, datasets, and design systems were created from scratch.
