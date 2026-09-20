@@ -57,10 +57,10 @@ export const ReportsPage: React.FC = () => {
         <div className="flex items-center justify-between border-b border-zinc-800 pb-6">
           <div>
             <div className="flex items-center space-x-2 mb-1">
-              <div className="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center text-white font-bold text-xs">
-                DNA
+              <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-xs">
+                FT
               </div>
-              <span className="text-lg font-bold text-white tracking-tight">Wealth DNA Blueprint</span>
+              <span className="text-lg font-bold text-white tracking-tight">FinTwin Blueprint</span>
             </div>
             <p className="text-xs text-zinc-400">Prepared for: {mockUserProfile.name} • {mockUserProfile.city}</p>
           </div>

@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
               <Dna className="w-5 h-5" />
             </div>
             <span className="font-bold text-base text-white group-hover:text-purple-300 transition-colors">
-              Wealth DNA
+              FinTwin
             </span>
           </div>
           <p className="text-zinc-500 leading-relaxed text-[11px]">
@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 pt-6 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-[11px] text-zinc-500 gap-2">
-        <span>© 2026 Wealth DNA Inc. All rights reserved.</span>
+        <span>© 2026 FinTwin Inc. All rights reserved.</span>
         <div className="flex items-center space-x-4">
           <a href="#" className="hover:text-zinc-300">Privacy Policy</a>
           <a href="#" className="hover:text-zinc-300">Terms of Service</a>

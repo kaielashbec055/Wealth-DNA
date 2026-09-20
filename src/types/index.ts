@@ -89,6 +89,56 @@ export interface UserProfile {
   financialScore: number;
   investmentHealthScore: number;
   riskTolerance: 'Conservative' | 'Moderate' | 'Aggressive';
+  creditScore: number;
+  annualSalary: number;
+  age?: number;
+}
+
+export interface Transaction {
+  id: string;
+  date: string;
+  title: string;
+  category: string;
+  type: 'Income' | 'Expense';
+  amount: number;
+  account: string;
+  status: 'Completed' | 'Pending';
+}
+
+export type BankType = 'Public Sector' | 'Private Sector' | 'Small Finance Bank' | 'Rural Bank' | 'Cooperative Society';
+
+export interface BankInfo {
+  id: string;
+  name: string;
+  type: BankType;
+  logo: string;
+  minInterestRate: number; // % p.a.
+  maxTenureYears: number;
+  processingFee: string;
+  minCreditScore: number;
+  maxLtv: number; // Loan to Value %
+  officialWebsite: string;
+  loanDetailsUrl: string;
+  customerCare: string;
+  features: string[];
+}
+
+export interface ChatMessage {
+  id: string;
+  sender: 'user' | 'ai';
+  model?: 'grok-3' | 'llama-3.3';
+  text: string;
+  timestamp: string;
+  imageGenPrompt?: string;
+  comparisonChart?: {
+    bankA: string;
+    bankB: string;
+    rateA: number;
+    rateB: number;
+    emiA: number;
+    emiB: number;
+    savings: number;
+  };
 }
 
 export interface FinancialReportSummary {
@@ -103,3 +153,4 @@ export interface FinancialReportSummary {
   };
   keyInsights: string[];
 }
+

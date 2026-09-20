@@ -2,8 +2,14 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sidebar } from './components/Sidebar';
 import { Navbar } from './components/Navbar';
-import { LandingHero } from './components/LandingHero';
-import { OverviewCards } from './components/OverviewCards';
+import { LandingPage } from './pages/LandingPage';
+import { LoginPage } from './pages/LoginPage';
+import { SignupPage } from './pages/SignupPage';
+import { ProfileCreationPage } from './pages/ProfileCreationPage';
+import { HomePage } from './pages/HomePage';
+import { DashboardPage } from './pages/DashboardPage';
+import { AIAdvisorPage } from './pages/AIAdvisorPage';
+import { ComparePage } from './pages/ComparePage';
 import { FinancialNodeGraph } from './components/FinancialNodeGraph';
 import { AnimatedSidePanel } from './components/AnimatedSidePanel';
 import { MilestoneTimeline } from './components/MilestoneTimeline';
@@ -15,18 +21,35 @@ import { LoansPage } from './pages/LoansPage';
 import { InsurancePage } from './pages/InsurancePage';
 import { ReportsPage } from './pages/ReportsPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { SettingsPage } from './pages/SettingsPage';
 import { Footer } from './components/Footer';
 
 import {
   mockMetricCards,
   mockGoalNodes,
-  mockMilestones
+  mockMilestones,
+  mockUserProfile
 } from './data/mockData';
-import type { FinancialGoalNode } from './types';
+import type { FinancialGoalNode, UserProfile } from './types';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<string>('dashboard');
+  const [activeTab, setActiveTab] = useState<string>('landing');
   const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(true);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  React.useEffect(() => {
+    if (isDarkMode) {
+      document.body.classList.add('dark-mode');
+      document.body.classList.remove('light-mode');
+    } else {
+      document.body.classList.add('light-mode');
+      document.body.classList.remove('dark-mode');
+    }
+  }, [isDarkMode]);
+
+  // User Profile State
+  const [userProfile, setUserProfile] = useState<UserProfile>(mockUserProfile);
 
   // State for Goal Nodes to allow interactive contribution simulation
   const [goalNodes, setGoalNodes] = useState<FinancialGoalNode[]>(mockGoalNodes);
@@ -53,33 +76,141 @@ export function App() {
     );
   };
 
+  const isAuthPage = activeTab === 'landing' || activeTab === 'login' || activeTab === 'signup' || activeTab === 'create_profile';
+
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 selection:bg-purple-500 selection:text-white relative">
+    <div className="min-h-screen bg-[#0d0f17] text-slate-100 selection:bg-indigo-500 selection:text-white relative">
       
-      {/* Sticky Left Sidebar */}
-      <Sidebar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        isCollapsed={isCollapsed}
-        setIsCollapsed={setIsCollapsed}
-      />
+      {/* Sticky Left Sidebar (hidden on public auth / landing views) */}
+      {!isAuthPage && (
+        <Sidebar
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          isCollapsed={isCollapsed}
+          setIsCollapsed={setIsCollapsed}
+        />
+      )}
 
       {/* Top Navbar */}
-      <Navbar
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        isCollapsed={isCollapsed}
-      />
+      {!isAuthPage && (
+        <Navbar
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          isCollapsed={isCollapsed}
+          isDarkMode={isDarkMode}
+          setIsDarkMode={setIsDarkMode}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          userProfile={userProfile}
+        />
+      )}
 
       {/* Main Content Viewport */}
       <main
         className={`transition-all duration-300 min-h-[calc(100vh-80px)] p-6 lg:p-8 ${
-          isCollapsed ? 'ml-20' : 'ml-64'
+          isAuthPage ? 'max-w-7xl mx-auto' : isCollapsed ? 'ml-20' : 'ml-64'
         }`}
       >
         <AnimatePresence mode="wait">
           
-          {/* Dashboard View (Default / Main Overview) */}
+          {/* Landing Page */}
+          {activeTab === 'landing' && (
+            <motion.div
+              key="landing"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3 }}
+            >
+              <LandingPage onNavigate={(tab) => setActiveTab(tab)} />
+            </motion.div>
+          )}
+
+          {/* Login Page */}
+          {activeTab === 'login' && (
+            <motion.div
+              key="login"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3 }}
+            >
+              <LoginPage
+                onLoginSuccess={(creds) => {
+                  if (creds?.email) {
+                    setUserProfile((prev) => ({ ...prev, email: creds.email }));
+                  }
+                  setActiveTab('create_profile');
+                }}
+                onNavigateSignup={() => setActiveTab('signup')}
+                onNavigateLanding={() => setActiveTab('landing')}
+              />
+            </motion.div>
+          )}
+
+          {/* Signup Page */}
+          {activeTab === 'signup' && (
+            <motion.div
+              key="signup"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3 }}
+            >
+              <SignupPage
+                onSignupSuccess={(data) => {
+                  if (data?.name) {
+                    setUserProfile((prev) => ({
+                      ...prev,
+                      name: data.name,
+                      email: data.email || prev.email
+                    }));
+                  }
+                  setActiveTab('create_profile');
+                }}
+                onNavigateLogin={() => setActiveTab('login')}
+                onNavigateLanding={() => setActiveTab('landing')}
+              />
+            </motion.div>
+          )}
+
+          {/* Profile Creation Page */}
+          {activeTab === 'create_profile' && (
+            <motion.div
+              key="create_profile"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ProfileCreationPage
+                initialProfile={userProfile}
+                onCompleteProfile={(updated) => {
+                  setUserProfile(updated);
+                  setActiveTab('home');
+                }}
+                onBack={() => setActiveTab('landing')}
+              />
+            </motion.div>
+          )}
+
+          {/* Home View */}
+          {activeTab === 'home' && (
+            <motion.div
+              key="home"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3 }}
+            >
+              <HomePage
+                userProfile={userProfile}
+                onNavigate={(tab) => setActiveTab(tab)}
+              />
+            </motion.div>
+          )}
+
+          {/* Dashboard View */}
           {activeTab === 'dashboard' && (
             <motion.div
               key="dashboard"
@@ -88,40 +219,33 @@ export function App() {
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.3 }}
             >
-              {/* Landing Hero */}
-              <LandingHero
-                onExploreBlueprint={() => setActiveTab('blueprint')}
-                onViewDashboard={() => {
-                  const elem = document.getElementById('section-overview');
-                  elem?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              />
+              <DashboardPage />
+            </motion.div>
+          )}
 
-              {/* Section 1: Overview Cards */}
-              <div id="section-overview">
-                <div className="mb-4">
-                  <h3 className="text-xl font-bold text-white tracking-tight">Ecosystem Overview Metrics</h3>
-                  <p className="text-xs text-zinc-400">High-level financial KPIs, income vs outlays, and asset growth</p>
-                </div>
-                <OverviewCards cards={mockMetricCards} onSelectCategory={(cat) => setActiveTab(cat)} />
-              </div>
+          {/* AI Advisor Page */}
+          {activeTab === 'ai_advisor' && (
+            <motion.div
+              key="ai_advisor"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3 }}
+            >
+              <AIAdvisorPage userProfile={userProfile} />
+            </motion.div>
+          )}
 
-              {/* Section 2: Interactive Financial Node Graph */}
-              <div>
-                <FinancialNodeGraph
-                  goalNodes={goalNodes}
-                  onSelectNode={(node) => setSelectedNode(node)}
-                />
-              </div>
-
-              {/* Section 4: Milestone Timeline */}
-              <MilestoneTimeline milestones={mockMilestones} />
-
-              {/* Section 5: Goal Dependency Graph */}
-              <DependencyGraph />
-
-              {/* Section 6: Premium Analytics */}
-              <AnalyticsDashboard />
+          {/* Compare Page (Loans & Investments 5 Sectors) */}
+          {activeTab === 'compare' && (
+            <motion.div
+              key="compare"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ComparePage userProfile={userProfile} />
             </motion.div>
           )}
 
@@ -136,7 +260,7 @@ export function App() {
             >
               <div className="mb-6">
                 <h2 className="text-2xl font-extrabold text-white">Financial Life Blueprint Canvas</h2>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-slate-400">
                   Full-page interactive React Flow ecosystem connecting all life goals to center "YOU"
                 </p>
               </div>
@@ -244,8 +368,8 @@ export function App() {
             </motion.div>
           )}
 
-          {/* Profile & Settings Page */}
-          {(activeTab === 'profile' || activeTab === 'settings') && (
+          {/* Profile Page */}
+          {activeTab === 'profile' && (
             <motion.div
               key="profile"
               initial={{ opacity: 0, y: 15 }}
@@ -257,10 +381,28 @@ export function App() {
             </motion.div>
           )}
 
+          {/* General Settings Page */}
+          {activeTab === 'settings' && (
+            <motion.div
+              key="settings"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.3 }}
+            >
+              <SettingsPage
+                userProfile={userProfile}
+                setUserProfile={setUserProfile}
+                isDarkMode={isDarkMode}
+                setIsDarkMode={setIsDarkMode}
+              />
+            </motion.div>
+          )}
+
         </AnimatePresence>
 
         {/* Footer */}
-        <Footer setActiveTab={setActiveTab} />
+        {!isAuthPage && <Footer setActiveTab={setActiveTab} />}
       </main>
 
       {/* Section 3: Animated Side Panel */}

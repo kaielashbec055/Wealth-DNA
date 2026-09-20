@@ -6,12 +6,14 @@ import type {
   Milestone,
   MetricCardData,
   UserProfile,
-  FinancialReportSummary
+  FinancialReportSummary,
+  Transaction,
+  BankInfo
 } from '../types';
 
 export const mockUserProfile: UserProfile = {
   name: "Aarav Sharma",
-  email: "aarav.sharma@wealthdna.io",
+  email: "aarav.sharma@fintwin.io",
   avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
   occupation: "Senior Product Architect",
   city: "Bengaluru, India",
@@ -21,8 +23,256 @@ export const mockUserProfile: UserProfile = {
   savingsRate: 50.5,
   financialScore: 84,
   investmentHealthScore: 78,
-  riskTolerance: "Moderate"
+  riskTolerance: "Moderate",
+  creditScore: 785,
+  annualSalary: 1020000,
+  age: 28
 };
+
+export const mockTransactions: Transaction[] = [
+  {
+    id: "tx_101",
+    date: "2026-08-28",
+    title: "Monthly Tech Salary",
+    category: "Salary / Income",
+    type: "Income",
+    amount: 85000,
+    account: "HDFC Salary Account",
+    status: "Completed"
+  },
+  {
+    id: "tx_102",
+    date: "2026-08-27",
+    title: "Parag Parikh Flexi Cap SIP",
+    category: "Investments",
+    type: "Expense",
+    amount: 18000,
+    account: "HDFC Primary Account",
+    status: "Completed"
+  },
+  {
+    id: "tx_103",
+    date: "2026-08-25",
+    title: "SBI Home Loan EMI",
+    category: "Loans & EMI",
+    type: "Expense",
+    amount: 12500,
+    account: "SBI Auto-Debit",
+    status: "Completed"
+  },
+  {
+    id: "tx_104",
+    date: "2026-08-22",
+    title: "HDFC Car Loan EMI",
+    category: "Loans & EMI",
+    type: "Expense",
+    amount: 6000,
+    account: "HDFC Savings Account",
+    status: "Completed"
+  },
+  {
+    id: "tx_105",
+    date: "2026-08-20",
+    title: "Freelance UI/UX Consulting",
+    category: "Side Income",
+    type: "Income",
+    amount: 25000,
+    account: "ICICI Business Account",
+    status: "Completed"
+  },
+  {
+    id: "tx_106",
+    date: "2026-08-18",
+    title: "House Rent & Maintenance",
+    category: "Housing",
+    type: "Expense",
+    amount: 16000,
+    account: "UPI Transfer",
+    status: "Completed"
+  },
+  {
+    id: "tx_107",
+    date: "2026-08-15",
+    title: "Groceries & Supermarket",
+    category: "Food & Supplies",
+    type: "Expense",
+    amount: 4500,
+    account: "Credit Card",
+    status: "Completed"
+  },
+  {
+    id: "tx_108",
+    date: "2026-08-10",
+    title: "Star Health Premium Renewal",
+    category: "Insurance",
+    type: "Expense",
+    amount: 18200,
+    account: "Net Banking",
+    status: "Completed"
+  }
+];
+
+export const mockBanksList: BankInfo[] = [
+  // 1. Public Sector Banks
+  {
+    id: "sbi_bank",
+    name: "State Bank of India (SBI)",
+    type: "Public Sector",
+    logo: "🏛️",
+    minInterestRate: 8.40,
+    maxTenureYears: 30,
+    processingFee: "0.35% (Max ₹10,000 + GST)",
+    minCreditScore: 720,
+    maxLtv: 90,
+    officialWebsite: "https://www.sbi.co.in/",
+    loanDetailsUrl: "https://homeloans.sbi/products/sbi-home-loan",
+    customerCare: "1800 1234 / 1800 2100",
+    features: ["Zero hidden charges", "Lowest processing fees in India", "Interest calculated on daily reducing balance"]
+  },
+  {
+    id: "bob_bank",
+    name: "Bank of Baroda (BOB)",
+    type: "Public Sector",
+    logo: "🏦",
+    minInterestRate: 8.45,
+    maxTenureYears: 30,
+    processingFee: "Zero processing fee under promotional schemes",
+    minCreditScore: 700,
+    maxLtv: 85,
+    officialWebsite: "https://www.bankofbaroda.in/",
+    loanDetailsUrl: "https://www.bankofbaroda.in/personal-banking/loans/home-loan",
+    customerCare: "1800 5700",
+    features: ["Special rate discount for Credit Score > 750", "Concession for women applicants"]
+  },
+
+  // 2. Private Sector Banks
+  {
+    id: "hdfc_bank",
+    name: "HDFC Bank Ltd",
+    type: "Private Sector",
+    logo: "💳",
+    minInterestRate: 8.50,
+    maxTenureYears: 30,
+    processingFee: "0.50% or ₹3,000 whichever is higher",
+    minCreditScore: 750,
+    maxLtv: 80,
+    officialWebsite: "https://www.hdfcbank.com/",
+    loanDetailsUrl: "https://www.hdfcbank.com/personal/borrow/popular-loans/home-loan",
+    customerCare: "1800 202 6161",
+    features: ["Instant digital sanction in 30 minutes", "Doorstep doorstep service", "Flexible EMI options"]
+  },
+  {
+    id: "icici_bank",
+    name: "ICICI Bank Ltd",
+    type: "Private Sector",
+    logo: "💎",
+    minInterestRate: 8.60,
+    maxTenureYears: 30,
+    processingFee: "0.50% to 1% of loan amount",
+    minCreditScore: 730,
+    maxLtv: 85,
+    officialWebsite: "https://www.icicibank.com/",
+    loanDetailsUrl: "https://www.icicibank.com/personal-banking/loans/home-loan",
+    customerCare: "1800 1080",
+    features: ["Pre-approved loan offers for existing customers", "Express processing", "Competitive balance transfer rates"]
+  },
+
+  // 3. Small Finance Banks
+  {
+    id: "au_sfb",
+    name: "AU Small Finance Bank",
+    type: "Small Finance Bank",
+    logo: "⚡",
+    minInterestRate: 9.25,
+    maxTenureYears: 25,
+    processingFee: "1.00% + GST",
+    minCreditScore: 680,
+    maxLtv: 80,
+    officialWebsite: "https://www.aubank.in/",
+    loanDetailsUrl: "https://www.aubank.in/personal-banking/loans/home-loan",
+    customerCare: "1800 1200 1200",
+    features: ["Tailored for self-employed and informal income profiles", "Faster doorstep verification", "Minimal documentation"]
+  },
+  {
+    id: "equitas_sfb",
+    name: "Equitas Small Finance Bank",
+    type: "Small Finance Bank",
+    logo: "🌱",
+    minInterestRate: 9.50,
+    maxTenureYears: 20,
+    processingFee: "1.25% + GST",
+    minCreditScore: 650,
+    maxLtv: 75,
+    officialWebsite: "https://www.equitasbank.com/",
+    loanDetailsUrl: "https://www.equitasbank.com/loans/home-loans",
+    customerCare: "1800 103 1222",
+    features: ["High focus on Tier 2 & Tier 3 cities", "Customized micro-property loans"]
+  },
+
+  // 4. Rural Banks (RRBs)
+  {
+    id: "karnataka_gramin",
+    name: "Karnataka Gramin Bank (KGB)",
+    type: "Rural Bank",
+    logo: "🌾",
+    minInterestRate: 8.85,
+    maxTenureYears: 20,
+    processingFee: "0.25% of loan amount",
+    minCreditScore: 650,
+    maxLtv: 80,
+    officialWebsite: "https://karnatakagraminbank.com/",
+    loanDetailsUrl: "https://karnatakagraminbank.com/home-loans.html",
+    customerCare: "1800 425 1510",
+    features: ["Specialized agricultural & rural housing schemes", "Government subsidy integration (PMAY)", "Low income requirement"]
+  },
+  {
+    id: "prathama_up",
+    name: "Prathama UP Gramin Bank",
+    type: "Rural Bank",
+    logo: "🚜",
+    minInterestRate: 8.95,
+    maxTenureYears: 20,
+    processingFee: "0.30% of loan amount",
+    minCreditScore: 640,
+    maxLtv: 80,
+    officialWebsite: "https://www.prathamaupbank.com/",
+    loanDetailsUrl: "https://www.prathamaupbank.com/retail-loans",
+    customerCare: "1800 180 7777",
+    features: ["Deep rural penetration", "Easy guarantor acceptance"]
+  },
+
+  // 5. Cooperative Societies & Cooperative Banks
+  {
+    id: "saraswat_coop",
+    name: "Saraswat Cooperative Bank",
+    type: "Cooperative Society",
+    logo: "🤝",
+    minInterestRate: 8.75,
+    maxTenureYears: 25,
+    processingFee: "0.50% of loan amount",
+    minCreditScore: 700,
+    maxLtv: 85,
+    officialWebsite: "https://www.saraswatbank.com/",
+    loanDetailsUrl: "https://www.saraswatbank.com/content.aspx?id=Home-Loans",
+    customerCare: "1800 22 9999",
+    features: ["Community-oriented personalized banking", "Flexible repayment holidays", "Low pre-payment penalties"]
+  },
+  {
+    id: "cosmos_coop",
+    name: "Cosmos Cooperative Bank",
+    type: "Cooperative Society",
+    logo: "🏢",
+    minInterestRate: 8.90,
+    maxTenureYears: 20,
+    processingFee: "0.50% of loan amount",
+    minCreditScore: 680,
+    maxLtv: 80,
+    officialWebsite: "https://www.cosmosbank.com/",
+    loanDetailsUrl: "https://www.cosmosbank.com/retail-loans/home-loan/",
+    customerCare: "1800 233 0234",
+    features: ["117 years of cooperative banking heritage", "Fast local committee approvals"]
+  }
+];
 
 export const mockMetricCards: MetricCardData[] = [
   {
@@ -564,3 +814,4 @@ export const mockFinancialReport: FinancialReportSummary = {
     "Increase retirement SIP step-up to 10% to achieve FIRE target 2.5 years ahead of schedule."
   ]
 };
+
